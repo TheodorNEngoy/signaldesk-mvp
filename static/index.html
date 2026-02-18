@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignalDesk MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SignalDesk MVP</h1>
+      <p>AI incident commander demo: ingest, analyze, and generate GitLab-ready artifacts.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Create Incident Event</h2>
+        <form id="event-form">
+          <div class="grid">
+            <label>Service <input name="service" value="payments-api" required /></label>
+            <label>Metric <input name="metric" value="p95_latency_ms" required /></label>
+            <label>Observed value <input name="value" type="number" value="1820" required /></label>
+            <label>Threshold <input name="threshold" type="number" value="500" required /></label>
+            <label>Deploy SHA <input name="deploy_sha" value="a9d4e2f" /></label>
+            <label>Environment <input name="environment" value="prod" /></label>
+          </div>
+          <label>Message
+            <textarea name="message" required>p95 latency spike and intermittent 502 responses</textarea>
+          </label>
+          <div class="actions">
+            <button type="submit">Create Incident</button>
+            <button type="button" id="simulate-btn">Quick Simulate</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Incidents</h2>
+        <div id="incidents"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

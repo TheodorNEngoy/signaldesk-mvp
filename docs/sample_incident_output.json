@@ -1,0 +1,82 @@
+{
+  "id": 2,
+  "status": "open",
+  "created_at": "2026-02-18T01:24:51.812947+00:00",
+  "updated_at": "2026-02-18T01:24:51.814820+00:00",
+  "event": {
+    "service": "payments-api",
+    "metric": "p95_latency_ms",
+    "value": 1820,
+    "threshold": 500,
+    "message": "p95 latency spike and intermittent 502 responses",
+    "deploy_sha": "a9d4e2f",
+    "environment": "prod"
+  },
+  "timeline": [
+    {
+      "ts": "2026-02-18T01:24:51.813130+00:00",
+      "kind": "event_received",
+      "message": "p95 latency spike and intermittent 502 responses"
+    },
+    {
+      "ts": "2026-02-18T01:24:51.814112+00:00",
+      "kind": "analysis_completed",
+      "message": "Incident analysis generated"
+    },
+    {
+      "ts": "2026-02-18T01:24:51.814818+00:00",
+      "kind": "gitlab_artifacts_generated",
+      "message": "Issue and merge request draft generated"
+    }
+  ],
+  "analysis": {
+    "severity": "critical",
+    "summary": "payments-api is showing critical incident conditions on p95_latency_ms. Top likely cause: Recent deployment regression. Immediate focus is safe mitigation, then verified rollback readiness.",
+    "impact": {
+      "service": "payments-api",
+      "metric": "p95_latency_ms",
+      "observed_value": 1820.0,
+      "threshold": 500.0,
+      "status": "degraded"
+    },
+    "hypotheses": [
+      {
+        "title": "Recent deployment regression",
+        "confidence": 0.73,
+        "evidence": [
+          "Deploy SHA present in incident event",
+          "Incident starts shortly after a deployment"
+        ]
+      },
+      {
+        "title": "Database query path degradation",
+        "confidence": 0.68,
+        "evidence": [
+          "Latency or timeout signal detected",
+          "Pattern often correlates with slow query plans or lock contention"
+        ]
+      }
+    ],
+    "remediation_steps": [
+      "Declare incident channel and assign commander, operator, and comms owner.",
+      "Confirm blast radius by checking impacted endpoints and regions.",
+      "Rollback to previous stable artifact and verify error and latency recovery.",
+      "Compare current behavior against last known good deployment and config.",
+      "Apply smallest reversible change first and monitor key metrics for 10 minutes.",
+      "Prepare rollback path before pushing additional changes.",
+      "Add targeted instrumentation for service 'payments-api' to reduce next-incident triage time."
+    ],
+    "rollback_steps": [
+      "Revert to the previous stable release artifact.",
+      "Restore prior configuration snapshot for impacted service.",
+      "Drain risky traffic path and re-enable via canary after stabilization.",
+      "Run smoke checks for 'payments-api' and dependent paths before closing incident."
+    ]
+  },
+  "gitlab_artifacts": {
+    "issue_title": "[CRITICAL] Incident 2: payments-api degradation",
+    "issue_body": "## Incident Summary\npayments-api is showing critical incident conditions on p95_latency_ms. Top likely cause: Recent deployment regression. Immediate focus is safe mitigation, then verified rollback readiness.\n\n## Top Hypothesis\n- Recent deployment regression\n\n## Remediation Steps\n- Declare incident channel and assign commander, operator, and comms owner.\n- Confirm blast radius by checking impacted endpoints and regions.\n- Rollback to previous stable artifact and verify error and latency recovery.\n- Compare current behavior against last known good deployment and config.\n- Apply smallest reversible change first and monitor key metrics for 10 minutes.\n- Prepare rollback path before pushing additional changes.\n- Add targeted instrumentation for service 'payments-api' to reduce next-incident triage time.\n\n## Rollback Plan\n- Revert to the previous stable release artifact.\n- Restore prior configuration snapshot for impacted service.\n- Drain risky traffic path and re-enable via canary after stabilization.\n- Run smoke checks for 'payments-api' and dependent paths before closing incident.\n\n## Source Incident\n- Internal Incident ID: 2\n",
+    "mr_title": "fix(payments-api): mitigate incident 2",
+    "mr_body": "## Why\nMitigate production incident 2 with highest-confidence remediation path.\n\n## Proposed Changes\n- [ ] Apply focused mitigation change\n- [ ] Add guardrail/feature flag where needed\n- [ ] Add instrumentation for regression detection\n\n## Validation\n- [ ] Smoke tests pass\n- [ ] Error-rate and latency return to baseline\n- [ ] Rollback validated\n"
+  }
+}
