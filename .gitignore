@@ -2,7 +2,10 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+node_modules/
 
 # Runtime output
 data/incidents.json
 logs/
+docs/videos/*.webm
+!docs/videos/signaldesk_demo.webm

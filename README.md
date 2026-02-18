@@ -54,6 +54,14 @@ cd /Users/theodornengoy/hackathons/signaldesk-mvp
 
 This writes `docs/sample_incident_output.json`.
 
+## Record Demo Video (Local Artifact)
+```bash
+cd /Users/theodornengoy/hackathons/signaldesk-mvp
+./scripts/record_demo_video.sh
+```
+
+This writes `docs/videos/signaldesk_demo.webm`.
+
 ## Optional LLM Integration
 Use one provider at runtime.
 

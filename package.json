@@ -1,0 +1,27 @@
+{
+  "name": "signaldesk-mvp",
+  "version": "1.0.0",
+  "description": "SignalDesk MVP is a runnable incident-response demo optimized for rapid hackathon submission.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheodorNEngoy/signaldesk-mvp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/TheodorNEngoy/signaldesk-mvp/issues"
+  },
+  "homepage": "https://github.com/TheodorNEngoy/signaldesk-mvp#readme",
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}
